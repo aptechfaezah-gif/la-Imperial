@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail | La Imperial</title>
+<link rel="stylesheet" href="assests/CSS/style.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+  }
+  .detail-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    margin-top: 50px;
+  }
+
+  .col-md-6.text-center {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .product-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .detail-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 40px;
+  }
+
+  .detail-right h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .detail-right h5,
+  .detail-right p {
+    margin-bottom: 10px;
+  }
+
+  /*  CUSTOM BUTTONS  */
+  .custom-btn {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 6px 16px;
+    min-width: 90px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .custom-btn-download {
+    background-color: #fbbf24;
+    color: #000;
+    border: none;
+  }
+
+  .custom-btn-download:hover {
+    background-color: #e0a600;
+    transform: translateY(-2px);
+    color: black;
+  }
+
+  .custom-btn-close {
+    background-color: #ddd;
+    color: #333;
+    border: none;
+  }
+
+  .custom-btn-close:hover {
+    background-color: #bbb;
+    color: black;
+    transform: translateY(-2px);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  /*  RESPONSIVE  */
+  @media(max-width:768px){
+    .detail-box {
+      padding: 20px;
+    }
+    .product-img {
+      max-height: 300px;
+    }
+    .detail-right h2 {
+      font-size: 1.5rem;
+    }
+    .btn-group {
+      justify-content: center;
+    }
+    .custom-btn {
+      min-width: 70px;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row detail-box align-items-start">
+    <!-- LEFT COLUMN: Image -->
+    <div class="col-md-6 text-center">
+      <img id="img" class="img-fluid product-img" alt="Product Image">
+    </div>
+
+    <!-- RIGHT COLUMN: Details -->
+    <div class="col-md-6 detail-right">
+      <h2 id="name"></h2>
+      <h5 id="brand"></h5>
+      <p id="price"></p>
+      <p id="desc"></p>
+
+      <div class="btn-group">
+        <a id="download" class="custom-btn custom-btn-download" target="_blank">Download detail</a>
+        <a href="javascript:history.back()" class="custom-btn custom-btn-close">Close the page</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const id = new URLSearchParams(window.location.search).get("id");
+
+  fetch("./assests/data/products.json")
+    .then(res => res.json())
+    .then(data => {
+      const p = data.find(x => x.id === id);
+      if (p) {
+        document.getElementById("img").src = p.image;
+        document.getElementById("name").innerText = p.name;
+        document.getElementById("brand").innerText = "Brand: " + p.brand;
+        document.getElementById("price").innerText = "Price: " + p.price;
+        document.getElementById("desc").innerText = p.description;
+        document.getElementById("download").href = p.file;
+      } else {
+        document.getElementById("name").innerText = "Product not found";
+        document.getElementById("img").style.display = "none";
+      }
+    })
+    .catch(err => console.log(err));
+</script>
+
+</body>
+<script src="assests/JS/script.js"></script>
+</html>

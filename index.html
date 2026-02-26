@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index page | La Imperial</title>
+    <link rel="stylesheet" href="assests/CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /*  NAVBAR  */
+        .custom-navbar{
+            padding:8px 0;
+            background: linear-gradient(90deg, #e3eaf2, #cfd8e3);
+        }
+
+        /* LOGO */
+        .navbar-brand{
+            
+            padding:6px 14px;
+            border-radius:12px;
+        }
+        .custom-navbar img{
+            height:70px;
+            object-fit:contain;
+        }
+
+        /* NAV LINKS STYLISH */
+        .custom-navbar .nav-link{
+            padding:8px 18px;
+            font-size: 18px;
+            color:#0d3b66;
+            font-weight:500;
+            position:relative;
+            transition:0.3s ease;
+        }
+
+        .custom-navbar .nav-link::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0%;
+            height:2px;
+            background:#0d3b66;
+            transition:0.3s ease;
+        }
+
+        .custom-navbar .nav-link:hover::after{
+            width:100%;
+        }
+
+        .custom-navbar .nav-link:hover{
+            transform:translateY(-2px);
+        }
+
+        .custom-navbar .nav-link.active{
+            font-weight:700;
+        }
+
+        /* LOGIN BUTTON OVAL */
+        .login-btn{
+            background:#0d3b66;
+            color:#ffffff;
+            padding:8px 28px;
+            border-radius:50px;
+            font-weight:600;
+            text-decoration:none;
+            transition:0.3s ease;
+        }
+
+        .login-btn:hover{
+            background:#08406c;
+            transform:translateY(-2px);
+        }
+        /*  SLIDER  */
+.carousel-item img { width:100%; height:500px; object-fit:cover; }
+.carousel-caption { background: rgba(0,0,0,0.5); padding:20px; border-radius:10px; }
+
+/*  SMALL IMAGE GALLERY  */
+.small-gallery img { width:100%; height:120px; object-fit:cover; border-radius:8px; transition: transform 0.3s ease; }
+.small-gallery img:hover{ transform: scale(1.05); }
+.small-gallery .small-name { text-align:center; font-weight:500; margin-top:5px; font-size:14px; }
+
+/*  POPULAR PRODUCTS  */
+.popular-products-section { margin-bottom:60px; } 
+.popular-products-section h2{ color: #0d3b66; font-weight: 600;}
+.product-card{ background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.1); padding:15px; text-align:center; transition:transform 0.3s ease; }
+.product-card:hover{ transform:translateY(-5px); }
+.product-card img{ width:100%; height:200px; object-fit:cover; border-radius:10px; margin-top:10px; }
+.product-card h5{ margin-top:10px; font-weight:600; }
+.product-card p{ font-size:14px; color:#555; }
+.price-old{ text-decoration: line-through; color:#888; margin-right:5px; }
+.price-new{ color:#e63946; font-weight:600; }
+.order-btn{ background:#0d3b66; color:#fff; padding:8px 20px; border-radius:50px; margin-top:10px; display:inline-block; text-decoration:none; transition:0.3s ease; }
+.order-btn:hover{ background:#08406c; transform:translateY(-2px); }
+
+/*  TECHNOLOGY SECTION  */
+.technology-section{ padding:60px 0; text-align:center; background: #0d3b66; color:#fff; }
+.technology-section h2{ margin-bottom:30px; color: white; }
+.technology-section img{ max-width:60%; border-radius:12px; margin:15px 0; }
+
+/*  CUSTOM SECTION  */
+.custom-section{ background:#e8f1fa; padding:50px 0; text-align:center; }
+.custom-section h2{color: #0d3b66; font-weight: 600;}
+.custom-section img{ width:80%; border-radius:12px; margin-top:20px; }
+
+/*  FOOTER  */
+footer{ background:#0d3b66; color:#fff; padding:40px 0; text-align:center; }
+footer a{ color:#ffd700; text-decoration:none; }
+footer a:hover{ text-decoration:underline; }   
+.product-card {
+    position: relative; 
+    overflow: hidden;
+}
+.sale-tag {
+    position: absolute;
+    top: 80px; 
+    left: -25px; 
+    background: #e63946; 
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 40px;
+    transform: rotate(-25deg); 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    z-index: 10;
+    pointer-events: none;
+}
+.brands-section h2 {
+    color: #0d3b66;
+    font-weight: 600;
+}
+
+.brands-section img {
+    max-height: 80px;
+    object-fit: contain;
+    
+}
+
+
+/* Animation */
+.brands-section img {
+    opacity: 0;
+    transform: translateX(0);
+    transition: all 0.8s ease-out;
+}
+
+/* Slide from left */
+.brands-section img.from-left {
+    transform: translateX(-100px);
+}
+
+/* Slide from right */
+.brands-section img.from-right {
+    transform: translateX(100px);
+}
+
+/* Show animation */
+.brands-section img.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<!--  NAVBAR  -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/images/logo.png" alt="Logo">
+        </a>
+
+        <button class="navbar-toggler navbar-light" type="button" data-bs-toggle="collapse" data-bs-target="#navigationbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigationbar">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="login-btn" id="loginBtn">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<!--  IMAGE SLIDER  -->
+<div id="homeCarousel" class="carousel slide mt-3" data-bs-ride="carousel" data-bs-interval="2500">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="assests/images/home1.jpg" class="d-block w-100" alt="Slide 1">
+      <div class="carousel-caption">
+        <h3>Welcome to La Imperial</h3>
+        <p>Discover the best home appliances with unmatched quality.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="assests/images/home2.jpg" class="d-block w-100" alt="Slide 2">
+      <div class="carousel-caption">
+        <h3>Upgrade Your Home</h3>
+        <p>Modern solutions for modern living at affordable prices.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="assests/images/home3.jpg" class="d-block w-100" alt="Slide 3">
+      <div class="carousel-caption">
+        <h3>Quality You Can Trust</h3>
+        <p>Reliable products that make your life easier and smarter.</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!--  SMALL IMAGE GALLERY  -->
+<div class="container mt-5 small-gallery">
+  <div class="row g-3">
+    <div class="col-6 col-md-2">
+      <img src="assests/images/sm1.jpg" alt="Small 1">
+      <div class="small-name">Iron</div>
+    </div>
+    <div class="col-6 col-md-2">
+      <img src="assests/images/small2.webp" alt="Small 2">
+      <div class="small-name">Microwave</div>
+    </div>
+    <div class="col-6 col-md-2">
+      <img src="assests/images/small3.png" alt="Small 3">
+      <div class="small-name">Hair curler</div>
+    </div>
+    <div class="col-6 col-md-2">
+      <img src="assests/images/small4.webp" alt="Small 4">
+      <div class="small-name">AC</div>
+    </div>
+    <div class="col-6 col-md-2">
+      <img src="assests/images/small5.png" alt="Small 5">
+      <div class="small-name">Electric Fan</div>
+    </div>
+    <div class="col-6 col-md-2">
+      <img src="assests/images/bg img5.png" alt="Small 6">
+      <div class="small-name">Coffe Maker</div>
+    </div>
+  </div>
+</div>
+<!--  BRANDS SECTION  -->
+<div class="container mt-5 brands-section text-center">
+    <h2 class="mb-4">Our Brands</h2>
+    <div class="row justify-content-center align-items-center g-3">
+        <div class="col-4 col-md-2">
+            <img src="assests/images/22222.png" alt="Samsung" class="img-fluid">
+        </div>
+         <div class="col-4 col-md-2">
+            <img src="assests/images/3333.png" alt="Sony" class="img-fluid">
+        </div>
+        <div class="col-4 col-md-2">
+            <img src="assests/images/44444.webp" alt="LG" class="img-fluid">
+        </div>
+        <div class="col-4 col-md-2">
+            <img src="assests/images/7777.png" alt="Haier" class="img-fluid">
+        </div>
+        <div class="col-4 col-md-2">
+            <img src="assests/images/new.png" alt="Panasonic" class="img-fluid">
+        </div>
+        <div class="col-4 col-md-2">
+            <img src="assests/images/8888.png" alt="Dawlance" class="img-fluid">
+        </div>
+    </div>
+</div>
+<!--  POPULAR PRODUCTS  -->
+<div class="container mt-5 popular-products-section">
+  <h2 class="text-center mb-4">Popular Products</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="product-card">
+        <span class="sale-tag">For Sale</span>
+        <p>Experience salon-quality hair styling at home.</p>
+        <h5>Hair Dryer</h5>
+        <span class="price-old">Rs11,000</span><span class="price-new">Rs8000</span>
+        <img src="assests/images/01.jpg" alt="Product 1">
+        <a href="#" class="order-btn">Order Now</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="product-card">
+        <span class="sale-tag">For Sale</span>
+        <p>Extract fresh, nutrient-rich juice in seconds.</p>
+        <h5>Jucier Machine</h5>
+        <span class="price-old">Rs17,000</span><span class="price-new">Rs14,000</span>
+        <img src="assests/images/02.jpg" alt="Product 2">
+        <a href="#" class="order-btn">Order Now</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="product-card">
+        <span class="sale-tag">For Sale</span>
+        <p>Stay connected anywhere with our high-speed WiFi device.</p>
+        <h5>Wifi Device</h5>
+        <span class="price-old">Rs10,000</span><span class="price-new">Rs8000</span>
+        <img src="assests/images/03.avif" alt="Product 3">
+        <a href="#" class="order-btn">Order Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!--  TECHNOLOGY SECTION  -->
+<div class="technology-section">
+  <h2>Our Technology</h2>
+  <img src="assests/images/t1.jpg" alt="Technology 1">
+  <img src="assests/images/t2.jpg" alt="Technology 2">
+</div>
+
+<!--  CUSTOM SECTION  -->
+<div class="custom-section">
+  <h2>Trusted Appliances, Happy Homes</h2>
+  <p>"We believe in providing more than just appliances — we provide peace of mind. With our high-quality products and exceptional support, your home stays comfortable, safe, and stylish."
+  </p>
+  <img src="assests/images/011.jpg" alt="Custom Section">
+</div>
+
+<!--  FOOTER  -->
+ <footer>
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4">
+                <h5>La Imperial</h5>
+                <p>
+                    Premium home appliances brand in Pakistan,
+                    delivering quality, durability, and modern living solutions.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Our Services</h5>
+                <p>✔ Home Appliances</p>
+                <p>✔ Installation</p>
+                <p>✔ Repair & Maintenance</p>
+                <p>✔ Customer Support</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Address:  A-13 Sardar Ali Sabri Rd, Block 5, Gulshan-e-Iqbal, Karachi, Pakistan</p>
+                <p>Phone: +92 21 3481 7834</p>
+                <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@laimperial.com" target="_blank">info@laimperial.com</a></p>
+                <h5 class="mt-3">Follow Us</h5>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr style="border-color:rgba(255,255,255,0.3)">
+
+        <div class="text-center mt-3">
+            <p>© 2026 La Imperial | All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+<script>
+  /*for login*/
+  document.getElementById("loginBtn").addEventListener("click", function(e) {
+    e.preventDefault();  
+    alert("Thank you for login");
+});
+/* fot order*/
+const orderButtons = document.querySelectorAll(".order-btn");
+orderButtons.forEach(function(btn){
+    btn.addEventListener("click", function(e){
+        e.preventDefault(); 
+        alert("Thank you for order");
+    });
+});
+
+
+//  brand logos
+const brandLogos = document.querySelectorAll('.brands-section img');
+
+// left/right classes
+brandLogos.forEach((logo, index) => {
+    if(index < 3){
+        logo.classList.add('from-left');
+    } else {
+        logo.classList.add('from-right');
+    }
+});
+
+// enters viewport
+const brandObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            // Animate both groups at the same time
+            brandLogos.forEach(logo => logo.classList.add('show'));
+            brandObserver.disconnect(); 
+        }
+    });
+}, { threshold: 0.3 });
+
+if(brandLogos.length > 0){
+    brandObserver.observe(brandLogos[0]);
+}
+
+</script>
+</body>
+<script src="assests/JS/script.js"></script>
+</html>

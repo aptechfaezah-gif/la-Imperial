@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | La Imperial</title>
+    <link rel="stylesheet" href="assests/CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /*  NAVBAR  */
+        .custom-navbar{
+            padding:8px 0;
+             background: linear-gradient(90deg, #e3eaf2, #cfd8e3);
+        }
+
+        /* LOGO */
+        .navbar-brand{
+            padding:6px 14px;
+            border-radius:12px;
+        }
+        .custom-navbar img{
+            height:70px;
+            object-fit:contain;
+        }
+
+        /* NAV LINKS STYLISH */
+        .custom-navbar .nav-link{
+            padding:8px 18px;
+            font-size:18px;
+            color:#0d3b66;
+            font-weight:500;
+            position:relative;
+            transition:0.3s ease;
+        }
+
+        .custom-navbar .nav-link::after{
+            content:"";
+            position:absolute;
+            left:0;
+            bottom:0;
+            width:0%;
+            height:2px;
+            background:#0d3b66;
+            transition:0.3s ease;
+        }
+
+        .custom-navbar .nav-link:hover::after{
+            width:100%;
+        }
+
+        .custom-navbar .nav-link:hover{
+            transform:translateY(-2px);
+        }
+
+        .custom-navbar .nav-link.active{
+            font-weight:700;
+        }
+
+        /* LOGIN BUTTON OVAL */
+        .login-btn{
+            background:#0d3b66;
+            color:#ffffff;
+            padding:8px 28px;
+            border-radius:50px;
+            font-weight:600;
+            text-decoration:none;
+            transition:0.3s ease;
+        }
+
+        .login-btn:hover{
+            background:#08406c;
+            transform:translateY(-2px);
+        }
+
+        /*  HERO  */
+        .hero {
+            background: linear-gradient(to right, #e9eef5, #f8f9fa);
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            color: #0d3b66;
+            font-weight: bold;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        /*  BUTTONS  */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #0d3b66;
+            color: #fff;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #08406c;
+        }
+
+        /*  PRODUCT CARDS  */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border: 2px solid black;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-card h5 {
+            color: #0d3b66;
+            font-weight: 600;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .product-card .buy-btn {
+            margin-top: 10px;
+        }
+
+        /*  ABOUT SECTION  */
+        .about {
+            background-color: #ffffff;
+            padding: 70px 0;
+        }
+
+        .about h2 {
+            color: #0d3b66;
+            font-weight: bold;
+        }
+
+        /*  CUSTOMER TESTIMONIALS  */
+        .customer-testimonials {
+            background-color: #0d3b66;
+            padding: 70px 0;
+        }
+
+        .customer-testimonials h2 {
+            text-align: center;
+            color: #f4c150; 
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-card {
+            background: white; 
+            border-radius: 12px;
+            padding: 25px 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            color: #ffffff;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card h5 {
+            color: #f4c150; 
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /*  FOOTER  */
+       footer{ background:#0d3b66; color:#fff; padding:40px 0; text-align:center; }
+       footer a{ color:#ffd700; text-decoration:none; }
+       footer a:hover{ text-decoration:underline; }  
+
+        /*  READ MORE SECTION  */
+        #more-text {
+            display: none;
+            margin-top: 15px;
+            color: #555;
+        }
+/* HERO ANIMATION */
+.hero .col-md-6:first-child {
+    opacity: 0;
+    transform: translateX(-50px); 
+    animation: slideInLeft 1s forwards;
+    animation-delay: 0.3s;
+}
+
+.hero .col-md-6:last-child {
+    opacity: 0;
+    transform: translateX(50px); 
+    animation: slideInRight 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Testimonial cards scroll animation */
+.testimonial-card {
+    opacity: 0;
+    transform: translateY(30px); 
+    transition: all 0.6s ease-out;
+}
+
+.testimonial-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+    </style>
+</head>
+
+<body>
+
+<!--  NAVBAR  -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/images/logo.png" alt="Logo">
+        </a>
+
+        <button class="navbar-toggler navbar-light" type="button" data-bs-toggle="collapse" data-bs-target="#navigationbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigationbar">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link active" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+              <a href="#" class="login-btn" id="loginBtn">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--  HERO SECTION  -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1>Innovative Home Appliances</h1>
+                <p>
+                Innovative Home Appliances are designed to make everyday life more comfortable,
+                efficient, and hassle-free. With advanced technology, modern designs, and
+                energy-efficient performance, these appliances help households save time,
+                reduce energy consumption, and enjoy long-lasting reliability.
+                </p>
+                <button class="btn" onclick="toggleReadMore()">Read More</button>
+                <p id="more-text">
+                    Built to meet the needs of modern homes, they combine innovation with durability to deliver
+                    smarter living solutions, ensuring style, convenience, and peace of mind in every appliance.
+                </p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="assests/images/samsung home appliances big img no 3.webp" class="img-fluid hero-img" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUSTOMER TESTIMONIALS -->
+<section class="customer-testimonials">
+    <div class="container">
+        <h2>What Our Customers Say</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div style="color:#f4c150;font-size:18px;">★★★★★</div>
+                    <p>"La Imperial appliances transformed my kitchen! Reliable, stylish, and energy-efficient."</p>
+                    <h5>- Sarah K.</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div style="color:#f4c150;font-size:18px;">★★★★★</div>
+                    <p>"Excellent customer service and products that last long. Truly satisfied with my purchase."</p>
+                    <h5>- Ahmed R.</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div style="color:#f4c150;font-size:18px;">★★★★☆</div>
+                    <p>"From refrigerators to smart speakers, everything works perfectly. Highly recommend La Imperial."</p>
+                    <h5>- Fatima L.</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--  PRODUCTS SECTION  -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color:#0d3b66;">Our Popular Products</h2>
+
+        <div class="text-center mb-4">
+    <button class="btn me-2" onclick="filterProducts('all')">All</button>
+    <button class="btn me-2" onclick="filterProducts('Dawlance')">Dawlance</button>
+    <button class="btn me-2" onclick="filterProducts('Haier')">Haier</button>
+    <button class="btn me-2" onclick="filterProducts('Panasonic')">Panasonic</button>
+    <button class="btn me-2" onclick="filterProducts('Samsung')">Samsung</button>
+    <button class="btn me-2" onclick="filterProducts('Sony')">Sony</button>
+</div>
+
+<!--  SEARCH BAR  -->
+<div class="text-center mb-5">
+<input type="text" id="productSearch" class="form-control mx-auto"
+style="max-width:400px;"
+placeholder="Search category..."
+list="categories"
+onkeyup="searchCategory()">
+
+<datalist id="categories">
+<option value="Fridge">
+<option value="Washing Machine">
+<option value="Hair Curler">
+<option value="Iron">
+<option value="Juicer Machine">
+<option value="Hair Dryer">
+<option value="Smart Speakers">
+<option value="Water Heater">
+<option value="Electric Kettle">
+</datalist>
+</div>
+
+        <div class="row g-4">
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Fridge">
+                <div class="product-card">
+                    <img src="assests/images/dawlance refrigerator.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Fridge</h5>
+                        <p>Advanced cooling technology.</p>
+                        <p><strong>Price: Rs. 185,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Washing Machine">
+                <div class="product-card">
+                    <img src="assests/images/dawlance washing machine.webp" alt="">
+                    <div class="p-3">
+                        <h5>Washing Machine</h5>
+                        <p>Powerful wash performance with gentle care.</p>
+                        <p><strong>Price: Rs. 120,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Hair Curler">
+                <div class="product-card">
+                    <img src="assests/images/dal3.webp" alt="">
+                    <div class="p-3">
+                        <h5>Hair Curler</h5>
+                        <p>Best Quality.</p>
+                        <p><strong>Price: Rs. 15,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Iron">
+                <div class="product-card">
+                    <img src="assests/images/dal1.webp" alt="">
+                    <div class="p-3">
+                        <h5>Iron</h5>
+                        <p>Best Product.</p>
+                        <p><strong>Price: Rs. 12,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Juicer Machine">
+                <div class="product-card">
+                    <img src="assests/images/dal2.webp" alt="">
+                    <div class="p-3">
+                        <h5>Juicer Machine</h5>
+                        <p>Best Juicer Machine.</p>
+                        <p><strong>Price: Rs. 18,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Dawlance" data-category="Hair Dryer">
+                <div class="product-card">
+                    <img src="assests/images/dal4.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Hair Dryer</h5>
+                        <p>Best hair dryer also protect the hairs.</p>
+                        <p><strong>Price: Rs. 13,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Smart Speakers">
+                <div class="product-card">
+                    <img src="assests/images/haier smart speakers.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Smart Speakers</h5>
+                        <p>Offer voice control and convenience.</p>
+                        <p><strong>Price: Rs. 45,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Hair Curler">
+                <div class="product-card">
+                    <img src="assests/images/hier1.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Hair Curler</h5>
+                        <p>Best product for hairs.</p>
+                        <p><strong>Price: Rs. 11,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Washing Machine">
+                <div class="product-card">
+                    <img src="assests/images/hair2.webp" alt="">
+                    <div class="p-3">
+                        <h5>Washing Machine</h5>
+                        <p>Best washing machine.</p>
+                        <p><strong>Price: Rs. 50,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Fridge">
+                <div class="product-card">
+                    <img src="assests/images/hiar3.webp" alt="">
+                    <div class="p-3">
+                        <h5>Fridge</h5>
+                        <p>Best cooling product.</p>
+                        <p><strong>Price: Rs. 122,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Jucier Machine">
+                <div class="product-card">
+                    <img src="assests/images/hier4.avif" alt="">
+                    <div class="p-3">
+                        <h5>Jucier Machinr</h5>
+                        <p>Best product.</p>
+                        <p><strong>Price: Rs. 12,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Haier" data-category="Water Heater">
+                <div class="product-card">
+                    <img src="assests/images/hier5.avif" alt="">
+                    <div class="p-3">
+                        <h5> Water Heater</h5>
+                        <p>Safe and helpful product give hot water.</p>
+                        <p><strong>Price: Rs. 30,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Panasonic" data-category="Iron">
+                <div class="product-card">
+                    <img src="assests/images/panasonic brand iron.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Iron</h5>
+                        <p>Iron removes wrinkles quickly for neat clothes</p>
+                        <p><strong>Price: Rs. 35,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Panasonic" data-category="Fridge">
+                <div class="product-card">
+                    <img src="assests/images/pa2.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Fridge</h5>
+                        <p>Best product</p>
+                        <p><strong>Price: Rs. 110,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Panasonic" data-category="Water Heater">
+                <div class="product-card">
+                    <img src="assests/images/pa1.avif" alt="">
+                    <div class="p-3">
+                        <h5> Water Heater</h5>
+                        <p>Provide hot water.</p>
+                        <p><strong>Price: Rs. 30,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Samsung" data-category="Water Heater">
+                <div class="product-card">
+                    <img src="assests/images/samsung brand water heater.webp" alt="">
+                    <div class="p-3">
+                        <h5>Water Heater</h5>
+                        <p>Provide hot water safely and quickly.</p>
+                        <p><strong>Price: Rs. 130,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Samsung" data-category="Fridge">
+                <div class="product-card">
+                    <img src="assests/images/sa1.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Fridge</h5>
+                        <p>Best product</p>
+                        <p><strong>Price: Rs. 110,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Samsung" data-category="Hair Curler">
+                <div class="product-card">
+                    <img src="assests/images/sa2.webp" alt="">
+                    <div class="p-3">
+                        <h5>Hair Curler</h5>
+                        <p>Best product</p>
+                        <p><strong>Price: Rs. 11,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Sony" data-category="Hair Curler">
+                <div class="product-card">
+                    <img src="assests/images/so1.avif" alt="">
+                    <div class="p-3">
+                        <h5>Hair Curler</h5>
+                        <p>Best product</p>
+                        <p><strong>Price: Rs. 11,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Sony" data-category="Fridge">
+                <div class="product-card">
+                    <img src="assests/images/so2.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Fridge</h5>
+                        <p>Best cooling product</p>
+                        <p><strong>Price: Rs. 101,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 product-item" Data-brand="Sony" data-category="Electric Kettle">
+                <div class="product-card">
+                    <img src="assests/images/sony electric kettle.jpg" alt="">
+                    <div class="p-3">
+                        <h5>Electric Kettle</h5>
+                        <p>Electric kettle boils water safely and quickly.</p>
+                        <p><strong>Price: Rs. 6,000</strong></p>
+                        <a href="#" class="btn buy-btn">Buy Now</a>
+                        <a href="#" class="btn" style="background:#f4c150;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about">
+    <div class="container text-center">
+        <h2>Experience Excellence at Home</h2>
+        <p class="mt-3">
+       "At La Imperial, every appliance is crafted for quality, efficiency, and style. From innovative designs to trusted performance, we bring comfort and modern living to your doorstep. Discover why homeowners across Pakistan rely on La Imperial for premium home solutions."
+        </p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4">
+                <h5>La Imperial</h5>
+                <p>
+                    Premium home appliances brand in Pakistan,
+                    delivering quality, durability, and modern living solutions.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Our Services</h5>
+                <p>✔ Home Appliances</p>
+                <p>✔ Installation</p>
+                <p>✔ Repair & Maintenance</p>
+                <p>✔ Customer Support</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Address:  A-13 Sardar Ali Sabri Rd, Block 5, Gulshan-e-Iqbal, Karachi, Pakistan</p>
+                <p>Phone: +92 21 3481 7834</p>
+               <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@laimperial.com" target="_blank">info@laimperial.com</a></p>
+                <h5 class="mt-3">Follow Us</h5>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr style="border-color:rgba(255,255,255,0.3)">
+
+        <div class="text-center mt-3">
+            <p>© 2026 La Imperial | All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    function toggleReadMore() {
+        const moreText = document.getElementById("more-text");
+        const btn = event.target;
+        if (moreText.style.display === "none") {
+            moreText.style.display = "block";
+            btn.innerText = "Read Less";
+        } else {
+            moreText.style.display = "none";
+            btn.innerText = "Read More";
+        }
+    }
+
+
+function filterProducts(brand){
+    const items = document.querySelectorAll('.product-item');
+    items.forEach(item=>{
+        if(brand === 'all' || item.dataset.brand === brand){
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+function searchCategory(){
+    const input = document.getElementById("productSearch").value.toLowerCase();
+    const items = document.querySelectorAll(".product-item");
+
+    items.forEach(item => {
+        const category = item.dataset.category.toLowerCase();
+        if(category.includes(input) || input === ""){
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+
+ /*for login*/
+  document.getElementById("loginBtn").addEventListener("click", function(e) {
+    e.preventDefault();  
+    alert("Thank you for login");
+});
+ // Buy Now buttons
+  const buyButtons = document.querySelectorAll(".buy-btn");
+  buyButtons.forEach(function(btn){
+      btn.addEventListener("click", function(e){
+          e.preventDefault(); 
+          alert("Thank you for buying!");
+      });
+  });
+
+  // Add to Cart buttons
+  const addToCartButtons = document.querySelectorAll(".product-card .btn:not(.buy-btn)");
+  addToCartButtons.forEach(function(btn){
+      btn.addEventListener("click", function(e){
+          e.preventDefault(); 
+          alert("Payment successfully!");
+      });
+  });
+
+// Animate testimonial cards on scroll
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            testimonialCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('show'); 
+                }, index * 200); 
+            });
+            observer.disconnect(); 
+        }
+    });
+}, {
+    threshold: 0.2
+});
+
+
+if(testimonialCards.length > 0){
+    observer.observe(testimonialCards[0]);
+}
+</script>
+
+</body>
+<script src="assests/JS/script.js"></script>
+</html>

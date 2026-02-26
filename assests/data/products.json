@@ -1,0 +1,110 @@
+[
+  {
+    "id": "product1",
+    "name": "Fridge",
+    "brand": "Dawlance",
+    "price": "Rs. 185,000",
+    "image": "assests/images/dawlance refrigerator.jpg",
+    "description": "Energy efficient refrigerator with modern cooling technology.",
+    "file": "assests/ms-office/product1-dawlance-fridge.docx"
+  },
+  {
+    "id": "product2",
+    "name": "Fridge",
+    "brand": "Sony",
+    "price": "Rs. 180,000",
+    "image": "assests/images/111.jpg",
+    "description": "Stylish fridge with powerful cooling performance.",
+    "file": "assests/ms-office/product2-sony-fridge.docx"
+  },
+  {
+    "id": "product3",
+    "name": "Washing Machine",
+    "brand": "Dawlance",
+    "price": "Rs. 120,000",
+    "image": "assests/images/222.webp",
+    "description": "Automatic washing machine with durable motor.",
+    "file": "assests/ms-office/product3-dawlance-washing-machine.docx"
+  },
+  {
+    "id": "product4",
+    "name": "Washing Machine",
+    "brand": "Samsung",
+    "price": "Rs. 115,000",
+    "image": "assests/images/444.png",
+    "description": "Smart washing machine with multiple wash modes.",
+    "file": "assests/ms-office/product4-samsung-washing-machine.docx"
+  },
+  {
+    "id": "product5",
+    "name": "Hair Curler",
+    "brand": "Dawlance",
+    "price": "Rs. 15,000",
+    "image": "assests/images/666.jpg",
+    "description": "Professional hair curler for salon style results.",
+    "file": "assests/ms-office/product5-dawlance-hair-curler.docx"
+  },
+  {
+    "id": "product6",
+    "name": "Hair Curler",
+    "brand": "Haier",
+    "price": "Rs. 11,000",
+    "image": "assests/images/777.avif",
+    "description": "Compact ceramic hair curler for daily use.",
+    "file": "assests/ms-office/product6-haier-hair-curler.docx"
+  },
+  {
+    "id": "product7",
+    "name": "Iron",
+    "brand": "Dawlance",
+    "price": "Rs. 12,000",
+    "image": "assests/images/888.jpg",
+    "description": "Steam iron with non-stick soleplate.",
+    "file": "assests/ms-office/product7-dawlance-iron.docx"
+  },
+  {
+    "id": "product8",
+    "name": "Iron",
+    "brand": "Panasonic",
+    "price": "Rs. 35,000",
+    "image": "assests/images/999.webp",
+    "description": "Premium iron with advanced steam control.",
+    "file": "assests/ms-office/product8-panasonic-iron.docx"
+  },
+  {
+    "id": "product9",
+    "name": "Water Heater",
+    "brand": "Haier",
+    "price": "Rs. 30,000",
+    "image": "assests/images/waterheater1.jpg",
+    "description": "Instant water heater with fast heating technology.",
+    "file": "assests/ms-office/product9-haier-water-heater.docx"
+  },
+  {
+    "id": "product10",
+    "name": "Water Heater",
+    "brand": "Samsung",
+    "price": "Rs. 130,000",
+    "image": "assests/images/00001.webp",
+    "description": "Premium water heater with safety features.",
+    "file": "assests/ms-office/product10-samsung-water-heater.docx"
+  },
+  {
+    "id": "product11",
+    "name": "Hair Dryer",
+    "brand": "Sony",
+    "price": "Rs. 13,000",
+    "image": "assests/images/0002.jpg",
+    "description": "Lightweight hair dryer with strong airflow.",
+    "file": "assests/ms-office/product11-sony-hair-dryer.docx"
+  },
+  {
+    "id": "product12",
+    "name": "Hair Dryer",
+    "brand": "Haier",
+    "price": "Rs. 12,000",
+    "image": "assests/images/0003.avif",
+    "description": "Compact hair dryer suitable for daily styling.",
+    "file": "assests/ms-office/product12-haier-hair-dryer.docx"
+  }
+]

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aboutus | La Imperial</title>
+<link rel="stylesheet" href="assests/CSS/style.css">
+ <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/*  NAVBAR  */
+.custom-navbar{
+    padding:8px 0;
+     background: linear-gradient(90deg, #e3eaf2, #cfd8e3);
+}
+.navbar-brand{
+    padding:6px 14px;
+    border-radius:12px;
+}
+.custom-navbar img{
+    height:70px;
+    object-fit:contain;
+}
+.custom-navbar .nav-link{
+    padding:8px 18px;
+    font-size:18px;
+    color:#0d3b66;
+    font-weight:500;
+    position:relative;
+    transition:0.3s ease;
+}
+.custom-navbar .nav-link::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:#0d3b66;
+    transition:0.3s ease;
+}
+.custom-navbar .nav-link:hover::after{ width:100%; }
+.custom-navbar .nav-link:hover{ transform:translateY(-2px); }
+.custom-navbar .nav-link.active{ font-weight:700; }
+
+.login-btn{
+    background:#0d3b66;
+    color:#ffffff;
+    padding:8px 28px;
+    border-radius:50px;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s ease;
+}
+.login-btn:hover{ background:#08406c; transform:translateY(-2px); }
+
+/*  ABOUT  */
+.about-section{
+    padding:60px 5%;
+    background:#fff;
+}
+.about-content{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+.about-text{flex:1;}
+.about-text h2{color:#0d3b66;margin-bottom:15px;}
+.about-text p{font-size:16px;line-height:1.7;color:#555;}
+.about-image{flex:1;}
+.about-image img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/*  PRODUCTS  */
+.products{
+    padding:60px 5%;
+}
+.products h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#0d3b66;
+}
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+.product-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.product-card:hover{transform:translateY(-6px);}
+.product-card img{ width:100%; height:220px; object-fit:cover; }
+.product-info{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 15px;
+    color:#0d3b66;
+    font-size:14px;
+}
+
+/*  MOVING PRODUCTS  */
+.brands{
+    background:#fff;
+    padding:50px 0;
+    overflow:hidden;
+}
+.brands h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0d3b66;
+}
+.brand-track{
+    display:flex;
+    width:max-content;
+    animation:scroll 18s linear infinite;
+}
+.brand-item{
+    min-width: 200px;
+    margin:0 25px;
+    text-align:center;
+}
+.brand-item img{
+    width:130px;
+    height:130px;
+    object-fit:contain;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    border: 2px solid black; 
+}
+.brand-item p{
+    margin-top:10px;
+    font-weight:600;
+    color:#333;
+}
+@keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+}
+
+/*  FOOTER  */
+footer{ background:#0d3b66; color:#fff; padding:40px 0; text-align:center; }
+footer a{ color:#ffd700; text-decoration:none; }
+footer a:hover{ text-decoration:underline; }  
+</style>
+</head>
+<body>
+
+<!--  NAVBAR  -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+            <img src="assests/images/logo.png" alt="Logo">
+        </a>
+
+        <button class="navbar-toggler navbar-light" type="button" data-bs-toggle="collapse" data-bs-target="#navigationbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigationbar">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="d-flex">
+                <a href="#" class="login-btn" id="loginBtn">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--  ABOUT  -->
+<section class="about-section">
+    <div class="about-content">
+        <div class="about-text">
+            <h2>Home Appliances</h2>
+            <p>
+                La Imperial offers premium home appliances crafted to enhance
+                comfort and efficiency. From stylish kitchens to smart living
+                solutions, our products combine innovation, reliability and
+                modern design for everyday life.At La Imperial, we bring innovation and elegance into every home through our premium range of home appliances. Designed with modern lifestyles in mind, our products combine cutting-edge technology, superior performance, and sleek aesthetics to make everyday tasks effortless and enjoyable. From high-efficiency kitchen appliances to smart living solutions, we focus on quality, durability, and energy efficiency, ensuring that every La Imperial product not only enhances convenience but also elevates the style of your home. Trusted by thousands of satisfied customers, La Imperial is your partner in creating a smarter, more comfortable, and beautifully organized living space.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="assests/images/samsung home appliances big image 2.webp" alt="Home Appliances">
+        </div>
+    </div>
+</section>
+
+<!--  FEATURED PRODUCTS  -->
+<section class="products">
+    <h2>Our Featured Products</h2>
+    <div class="product-grid">
+        <div class="product-card"><img src="assests/images/bg img1.jpg"><div class="product-info"><span>❤️ 80k Likes</span><span>👁 140k Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/bg img2.jpg"><div class="product-info"><span>❤️ 20k Likes</span><span>👁 30k Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/bg img3.webp"><div class="product-info"><span>❤️ 18k Likes</span><span>👁 22k Seen</span></div></div>
+
+        <div class="product-card"><img src="assests/images/bg image 4.jpg"><div class="product-info"><span>❤️ 17k Likes</span><span>👁 20k Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/bg img5.png"><div class="product-info"><span>❤️ 12k Likes</span><span>👁 19k Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/panasonic washer dryer.jpg"><div class="product-info"><span>❤️ 12k Likes</span><span>👁 15k Seen</span></div></div>
+
+        <div class="product-card"><img src="assests/images/bg img6.jpg"><div class="product-info"><span>❤️ 180 Likes</span><span>👁 200 Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/bg img7.jpg"><div class="product-info"><span>❤️ 990 Likes</span><span>👁 1k Seen</span></div></div>
+        <div class="product-card"><img src="assests/images/bg img8.jpg"><div class="product-info"><span>❤️ 259 Likes</span><span>👁 300 Seen</span></div></div>
+    </div>
+</section>
+
+<!--  MOVING PRODUCTS  -->
+<section class="brands">
+    <h2>Our Brands</h2>
+    <div class="brand-track">
+        <div class="brand-item"><img src="assests/images/1.png"><p>Haier</p></div>
+        <div class="brand-item"><img src="assests/images/2.jpg"><p>Dawlance</p></div>
+        <div class="brand-item"><img src="assests/images/image221.webp"><p>Panasonic</p></div>
+        <div class="brand-item"><img src="assests/images/4.avif"><p>Samsung</p></div>
+        <div class="brand-item"><img src="assests/images/5.webp"><p>Sony</p></div>
+
+        <div class="brand-item"><img src="assests/images/1.png"><p>Haier</p></div>
+        <div class="brand-item"><img src="assests/images/2.jpg"><p>Dawlance</p></div>
+        <div class="brand-item"><img src="assests/images/image221.webp"><p>Panasonic</p></div>
+        <div class="brand-item"><img src="assests/images/4.avif"><p>Samsung</p></div>
+        <div class="brand-item"><img src="assests/images/5.webp"><p>Sony</p></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4">
+                <h5>La Imperial</h5>
+                <p>
+                    Premium home appliances brand in Pakistan,
+                    delivering quality, durability, and modern living solutions.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Our Services</h5>
+                <p>✔ Home Appliances</p>
+                <p>✔ Installation</p>
+                <p>✔ Repair & Maintenance</p>
+                <p>✔ Customer Support</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p>Address:  A-13 Sardar Ali Sabri Rd, Block 5, Gulshan-e-Iqbal, Karachi, Pakistan</p>
+                <p>Phone: +92 21 3481 7834</p>
+                <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@laimperial.com" target="_blank">info@laimperial.com</a></p>
+
+                <h5 class="mt-3">Follow Us</h5>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr style="border-color:rgba(255,255,255,0.3)">
+
+        <div class="text-center mt-3">
+            <p>© 2026 La Imperial | All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+<script>
+     /*for login*/
+  document.getElementById("loginBtn").addEventListener("click", function(e) {
+    e.preventDefault();  
+    alert("Thank you for login");
+});
+
+</script>
+
+
+</body>
+<script src="assests/JS/script.js"></script>
